@@ -16,11 +16,11 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
-            .mass(7.26)
-            .forwardZeroPowerAcceleration(-30.62438911207179)
-            .lateralZeroPowerAcceleration(-46.36414075361816)
-            .translationalPIDFCoefficients(new PIDFCoefficients(0.09,0,0.009,0.02))
-            .headingPIDFCoefficients(new PIDFCoefficients(1,0,0,0.01))
+            .mass(15.33)
+            .forwardZeroPowerAcceleration(-35.31745103192597)
+            .lateralZeroPowerAcceleration(-56.41723437334026)
+            .translationalPIDFCoefficients(new PIDFCoefficients(0.09,0,0.009,0.01))
+            .headingPIDFCoefficients(new PIDFCoefficients(1,0,0,0.02))
             .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.025,0,0.00001,0.6,0.01));
 
     public static MecanumConstants driveConstants = new MecanumConstants()
@@ -29,15 +29,15 @@ public class Constants {
             .rightRearMotorName("back_right_motor")
             .leftRearMotorName("back_left_motor")
             .leftFrontMotorName("front_left_motor")
-            .leftFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
-            .leftRearMotorDirection(DcMotorSimple.Direction.REVERSE)
-            .rightFrontMotorDirection(DcMotorSimple.Direction.FORWARD)
-            .rightRearMotorDirection(DcMotorSimple.Direction.FORWARD)
-            .xVelocity(68.35492808424581)
-            .yVelocity(57.36854949710876);
+            .leftFrontMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .leftRearMotorDirection(DcMotorSimple.Direction.FORWARD)
+            .rightFrontMotorDirection(DcMotorSimple.Direction.REVERSE)
+            .rightRearMotorDirection(DcMotorSimple.Direction.REVERSE)
+            .xVelocity(74.98780738650346)
+            .yVelocity(55.85364538478101);
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
-            .forwardPodY(-4.25)
+            .forwardPodY(-4)
             .strafePodX(-7)
             .distanceUnit(DistanceUnit.INCH)
             .hardwareMapName("pinpoint")

@@ -20,10 +20,15 @@ public class MecanumFeildOrientatedOpmode extends OpMode {
 
     private DcMotorEx bigFlyWheel;
     private DcMotorEx smallFlyWheel;
+    private DcMotorEx auger;
     double bigflyVelocity = 1360;
     double smallflyVelocity = 1100;
+    double augerVelocity = 300;
+
     private Servo gateServo;
     private Servo intakeServo;
+    private Servo flowerServo;
+
 
 
     // Velocity error tolerance to consider the flywheel "at speed"
@@ -31,11 +36,14 @@ public class MecanumFeildOrientatedOpmode extends OpMode {
 
     // Servo Positions (Adjust these 0.0 to 1.0 values based on your mechanical setup)
     private final double GATE_CLOSED_POS = 0.0;
-    private final double GATE_OPEN_POS = 0.5;
+    private final double GATE_OPEN_POS = 1.0;
 
     private final double INTAKE_CLOSED_POS = 0.0;
     private final double INTAKE_OPEN_POS = 0.5;
-
+    private final double FLOWER_UP_POS = 0.0;
+    private final double FLOWER_DOWN_POS = 1;
+    private final double FLOWER_MID_POS = 0.3;
+            ;
 
 
 
@@ -44,12 +52,16 @@ public class MecanumFeildOrientatedOpmode extends OpMode {
         drive.init(hardwareMap);
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        intake.setDirection(DcMotorSimple.Direction.REVERSE);
+        intake.setDirection(DcMotorSimple.Direction.FORWARD);
 
         bigFlyWheel = hardwareMap.get(DcMotorEx.class, "big_flywheel");
         smallFlyWheel = hardwareMap.get(DcMotorEx.class, "small_flywheel");
+        auger = hardwareMap.get(DcMotorEx.class, "auger");
+
         gateServo = hardwareMap.get(Servo.class, "gate_servo");
         intakeServo = hardwareMap.get(Servo.class, "intake_servo");
+        flowerServo = hardwareMap.get(Servo.class, "flower_servo");
+
 
         gateServo.scaleRange(0.0, 0.5);
         gateServo.setPosition(GATE_CLOSED_POS);
@@ -59,23 +71,31 @@ public class MecanumFeildOrientatedOpmode extends OpMode {
         intakeServo.setPosition(INTAKE_CLOSED_POS);
         intakeServo.setDirection(Servo.Direction.REVERSE);
 
+        flowerServo.scaleRange(0.0, 0.8);
+        flowerServo.setPosition(FLOWER_UP_POS);
+        flowerServo.setDirection(Servo.Direction.REVERSE);
+
 
         bigFlyWheel.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         smallFlyWheel.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        auger.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         bigFlyWheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         smallFlyWheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        auger.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
 
         bigFlyWheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         smallFlyWheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        auger.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+
 
         bigFlyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
         smallFlyWheel.setDirection(DcMotorSimple.Direction.FORWARD);
+        auger.setDirection(DcMotorSimple.Direction.REVERSE);
 
         PIDFCoefficients bigPIDF = new PIDFCoefficients(27.0, 0, 0, 12);
-        PIDFCoefficients smallPIDF = new PIDFCoefficients(21.0, 0, 0, 17.5
-
-        );
+        PIDFCoefficients smallPIDF = new PIDFCoefficients(21.0, 0, 0, 17.5);
 
         bigFlyWheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, bigPIDF);
         smallFlyWheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, smallPIDF);
@@ -96,15 +116,22 @@ public class MecanumFeildOrientatedOpmode extends OpMode {
 
         drive.driveFieldRelative(forward, strafe, rotate);
 
-        intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
+        intakePower = gamepad1.right_trigger;
         intake.setPower(intakePower);
 
         if (gamepad1.right_trigger_pressed) {
             intakeServo.setPosition(INTAKE_OPEN_POS);
+            auger.setVelocity(augerVelocity);
         } else {
             intakeServo.setPosition(INTAKE_CLOSED_POS);
+            auger.setVelocity(0);
         }
+        if (gamepad1.left_trigger_pressed) {
+            flowerServo.setPosition(FLOWER_DOWN_POS);
+        } else {
+            flowerServo.setPosition(FLOWER_MID_POS);
 
+        }
 
         if (gamepad1.x) {
             // Spin motors up to target
@@ -131,6 +158,7 @@ public class MecanumFeildOrientatedOpmode extends OpMode {
             bigFlyWheel.setVelocity(0);
             smallFlyWheel.setVelocity(0);
             gateServo.setPosition(GATE_CLOSED_POS);
+
 
         }
     }
